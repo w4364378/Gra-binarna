@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Gra Binarna</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    background-color: #eef2f7;
+}
+
+.karta {
+    display: inline-block;
+    width: 70px;
+    height: 110px;
+    border: 2px solid black;
+    border-radius: 10px;
+    margin: 10px;
+    padding: 5px;
+    background-color: white;
+}
+
+.kropka {
+    width: 8px;
+    height: 8px;
+    background: black;
+    border-radius: 50%;
+    margin: 2px;
+    display: inline-block;
+}
+
+input {
+    padding: 5px;
+    font-size: 16px;
+    width: 120px;
+    text-align: center;
+}
+
+button {
+    padding: 6px 12px;
+    font-size: 15px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+#wynik {
+    font-size: 18px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Gra Binarna</h1>
+
+<h3>Instrukcja</h3>
+
+<p>
+Komputer losuje liczbę od 0 do 15<br>
+Twoim zadaniem jest wpisać jej zapis w systemie binarnym (0 i 1)<br><br>
+
+Karty reprezentują wartości:<br>
+8 | 4 | 2 | 1<br><br>
+
+Przykład:<br>
+10 = 8 + 2 → zapis binarny to <b>1010</b>
+</p>
+
+<hr>
+
+<p>Liczba dziesiętna:</p>
+
+<h2 id="liczba">0</h2>
+
+<div id="karty"></div>
+
+<br>
+
+<input type="text" id="odpowiedz" placeholder="np. 1010">
+
+<br>
+
+<button onclick="sprawdz()">Sprawdź</button>
+<button onclick="losuj()">Nowa liczba</button>
+
+<p id="wynik"></p>
+
+<p id="punkty">Punkty: 0 | Próby: 0</p>
+
+<script>
+
+let wylosowana = 0;
+let punkty = 0;
+let proby = 0;
+
+function losuj() {
+
+    wylosowana = Math.floor(Math.random() * 16);
+
+    document.getElementById("liczba").innerHTML = wylosowana;
+
+    pokazKarty();
+
+    document.getElementById("wynik").innerHTML = "";
+    document.getElementById("odpowiedz").value = "";
+}
+
+function pokazKarty() {
+
+    let miejsce = document.getElementById("karty");
+    miejsce.innerHTML = "";
+
+    let wartosci = [8,4,2,1];
+
+    for(let i=0; i<4; i++) {
+
+        let karta = "<div class='karta'>";
+
+        if(wylosowana & wartosci[i]) {
+
+            for(let j=0; j<wartosci[i]; j++) {
+
+                karta += "<div class='kropka'></div>";
+
+            }
+
+        }
+
+        karta += "</div>";
+
+        miejsce.innerHTML += karta;
+    }
+
+}
+
+function sprawdz() {
+
+    let odp = document.getElementById("odpowiedz").value;
+
+    let poprawna = wylosowana.toString(2);
+
+    proby++;
+
+    if(odp == poprawna) {
+
+        document.getElementById("wynik").innerHTML = "Dobrze!";
+        document.getElementById("wynik").style.color = "green";
+
+        punkty++;
+
+    } else {
+
+        document.getElementById("wynik").innerHTML =
+        "Źle! Poprawna odpowiedź: " + poprawna;
+
+        document.getElementById("wynik").style.color = "red";
+    }
+
+    document.getElementById("punkty").innerHTML =
+    "Punkty: " + punkty + " | Próby: " + proby;
+
+}
+
+losuj();
+
+</script>
+
+</body>
+</html>
